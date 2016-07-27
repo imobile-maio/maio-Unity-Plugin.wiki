@@ -52,7 +52,8 @@ public static string SdkVersion { get; }
 ##### Parameters
 - *adTestMode*
 
-  広告のテスト配信を行う場合には `true` 、それ以外なら `false` 。アプリ開発中は `true` にし、ストアに提出する際には `false` にして下さい（既定値は `false` ）。
+  広告のテスト配信を行う場合には `true` 、それ以外なら `false` 。  
+  アプリ開発中は `true` にし、ストアに提出する際には `false` にして下さい（既定値は `false` ）。
 
 ##### Declaration
 
@@ -228,7 +229,8 @@ public delegate void StartAdEventHandler(string zoneId);
 ##### Declaration
 
 ```csharp
-public delegate void FinishedAdEventHandler(string zoneId, int playtime, bool skipped, string rewardParam);
+public delegate void FinishedAdEventHandler
+(string zoneId, int playtime, bool skipped, string rewardParam);
 ```
 --
 #### ClickedAdEventHandler

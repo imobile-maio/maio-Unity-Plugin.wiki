@@ -183,7 +183,8 @@ public static event ClosedAdEventHandler OnClosedAd;
 
 --
 #### OnFailed
-SDK でエラーが生じた際に呼ばれます。
+SDK 内でエラーを検知した際に呼ばれます。  
+発生タイミングは不定ですので、ログ出力やエラー計測以外の**具体的な処理（ビジネスロジック等）を行わないで**下さい。
 
 ##### Declaration
 

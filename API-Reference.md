@@ -4,10 +4,12 @@
 - [SdkVersion](#sdkversion)
 
 ### Methods
-- [SetAdTestMode(bool adTestMode)](#setadtestmode)
-- [Start(string mediaId)](#start)
-- [CanShow(string zoneId)](#canshow)
-- [Show(string zoneId)](#show)
+- [SetAdTestMode(bool adTestMode)](#setadtestmodebool-adtestmode)
+- [Start(string mediaId)](#startstring-mediaid)
+- [CanShow()](#canshow)
+- [CanShow(string zoneId)](#canshowstring-zoneid)
+- [Show()](#show)
+- [Show(string zoneId)](#showstring-zoneid)
 
 ### Events
 - [OnInitialized](#oninitialized)
@@ -47,7 +49,7 @@ public static string SdkVersion { get; }
 
 ### Methods
 --
-#### SetAdTestMode
+#### SetAdTestMode(bool adTestMode)
 広告の配信テストを行うかどうかを設定します。
 ##### Parameters
 - *adTestMode*
@@ -61,7 +63,7 @@ public static string SdkVersion { get; }
 public static void SetAdTestMode(bool adTestMode);
 ```
 --
-#### Start
+#### Start(string mediaId)
 SDK のセットアップを開始します。
 ##### Parameters
 - *mediaId*
@@ -74,7 +76,15 @@ SDK のセットアップを開始します。
 public static void Start(string mediaId);
 ```
 --
-#### CanShow
+#### CanShow()
+規定のゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
+##### Declaration
+
+```csharp
+public static bool CanShow();
+```
+--
+#### CanShow(string zoneId)
 指定したゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
 ##### Parameters
 - *zoneId*
@@ -87,7 +97,16 @@ public static void Start(string mediaId);
 public static bool CanShow(string zoneId);
 ```
 --
-#### Show
+#### Show()
+既定のゾーンの広告を表示します。
+
+##### Declaration
+
+```csharp
+public static void show();
+```
+--
+#### Show(string zoneId)
 指定したゾーンの広告を表示します。
 ##### Parameters
 - *zoneId*

@@ -77,7 +77,7 @@ public static void Start(string mediaId);
 ```
 --
 #### CanShow()
-規定のゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
+既定のゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
 ##### Declaration
 
 ```csharp

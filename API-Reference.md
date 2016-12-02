@@ -64,7 +64,7 @@ public static void SetAdTestMode(bool adTestMode);
 ```
 --
 #### Start(string mediaId)
-SDK のセットアップを開始します。
+SDK の初期化を開始します。
 ##### Parameters
 - *mediaId*
 

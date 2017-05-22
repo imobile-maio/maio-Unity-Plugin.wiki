@@ -44,30 +44,30 @@ using System.Collections;
 
 public class Sample01 : MonoBehaviour
 {
-	#if UNITY_IOS
-	public const string MaioMediaId = "DemoPublisherMedia";
-	#elif UNITY_ANDROID
-	public const string MaioMediaId = "DemoPublisherMediaForAndroid";
-	#else
-	public const string MaioMediaId = "DemoPublisherMedia";
-	#endif
+    #if UNITY_IOS
+    public const string MaioMediaId = "DemoPublisherMedia";
+    #elif UNITY_ANDROID
+    public const string MaioMediaId = "DemoPublisherMediaForAndroid";
+    #else
+    public const string MaioMediaId = "DemoPublisherMedia";
+    #endif
 
-	// Use this for initialization
-	void Start ()
-	{
-		// イベントの登録を行います。
-		// これによって、Plugin からのイベント通知を取得することが可能になります。
-		Maio.OnFinishedAd += OnFinishedAd;
+    // Use this for initialization
+    void Start ()
+    {
+        // イベントの登録を行います。
+	// これによって、Plugin からのイベント通知を取得することが可能になります。
+	Maio.OnFinishedAd += OnFinishedAd;
 
-		// 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
-		Maio.SetAdTestMode (true);
-		// maio SDKの初期化を開始します。
-		// MaioMediaId は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
-		Maio.Start (MaioMediaId);
+	// 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
+	Maio.SetAdTestMode (true);
+	// maio SDKの初期化を開始します。
+	// MaioMediaId は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
+	Maio.Start (MaioMediaId);
 
         // ... 略 ...
 
-	}
+    }
 
     // ... 略 ...
 
@@ -80,25 +80,25 @@ public class Sample01 : MonoBehaviour
     // ... 略 ...
 
     // エディタ上のこのメソッドに紐付けられたボタンがタップされた際に呼び出されます。
-	public void OnShowAd()
-	{
-		if (Maio.CanShow())
-		{
-			Maio.Show();
-		}
+    public void OnShowAd()
+    {
+        if (Maio.CanShow())
+        {
+	    Maio.Show();
 	}
+    }
 
-	// 広告表示完了時に呼び出すイベントを設定します。
-	// これによって、Plugin からのイベント通知を取得することが可能になります。
-	// 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
-	// ”skipped”が”false”であれば最後まで動画が再生された事を示しますので、  
-	// その際にユーザに報酬を付与する事が可能になります。  
-	public void OnFinishedAd(string zoneId,
+    // 広告表示完了時に呼び出すイベントを設定します。
+    // これによって、Plugin からのイベント通知を取得することが可能になります。
+    // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
+    // ”skipped”が”false”であれば最後まで動画が再生された事を示しますので、  
+    // その際にユーザに報酬を付与する事が可能になります。  
+    public void OnFinishedAd(string zoneId,
         int playtime,
         bool skipped,
         string rewardParam)
-	{
-	}
+    {
+    }
 
     // ... 略 ...
 ```
@@ -110,10 +110,10 @@ public class Sample01 : MonoBehaviour
 
     // このゲームオブジェクトが破壊される際に呼び出されます。
     public void OnDestroy()
-	{
+    {
         // ゲームオブジェクトが破壊される際に、イベントを解放します。
-		Maio.OnFinishedAd -= HandleOnFinishedAd;
-	}
+	Maio.OnFinishedAd -= HandleOnFinishedAd;
+    }
 
     // ... 略 ...
 ```

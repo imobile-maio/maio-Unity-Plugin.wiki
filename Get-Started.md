@@ -17,14 +17,16 @@
 #### 1.2 Maio Plugin をプロジェクトに追加する
 
 1.2.1 プロジェクトを開いた位状態で maio.unitypackage を開きます。
+
 ![](https://github.com/imobile-maio/maio-Unity-Plugin/blob/wiki/002.png)
 
 1.2.2 全てにチェックが入っていることを確認し、[Import]をクリックします。
 
-1.2.3 Plugins/iOS に Maio.framework、Plugins/Android に maio.aar が含まれていることを確認してください。各SDKが最新版でない場合、以下より最新版を取得し、上書きしてください。
+1.2.3 Plugins/iOS に Maio.framework、Plugins/Android に maio.aar が含まれていることを確認してください。
 
 ![](https://github.com/imobile-maio/maio-Unity-Plugin/blob/wiki/003.png)
 
+各SDKが最新版でない場合、以下より最新版を取得し、上書きしてください。
 * [maio-iOS-SDK/Releases](https://github.com/imobile-maio/maio-iOS-SDK/releases)
 * [maio-Android-SDK](https://github.com/imobile-maio/maio-Android-SDK/releases)
 

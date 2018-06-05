@@ -224,3 +224,14 @@ public void OnFailed(string zoneId, Maio.FailReason reason)
     // 広告の取得時にエラーが発生した際に呼び出される処理
 }
 ```
+
+## 補足
+
+### Other Linker Flagsの設定（iOS SDK 1.3.0 以降)
+
+iOS SDK 1.3.0以降、`zlib`が必要となります。
+
+Other Linker Flagsに`-lz`を追加します。
+1. UnityからXcodeプロジェクトをBuildします。
+2. 生成したXcodeプロジェクトを開き、[ProjectSettings] >　[TARGETS:Unity-iPhone] > [Build Settings] > [Other Linker Flags]の項目に`-lz`を追加します。
+

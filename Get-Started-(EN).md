@@ -218,3 +218,16 @@ public void OnFailed(string zoneId, Maio.FailReason reason)
     
 }
 ```
+
+## Note
+
+### Other Linker Flags (maio iOS SDK version >= v1.3.0)
+
+"maio iOS SDK" In versions 1.3.0 and later, `zlib` is required.
+
+Add `-lz` to "Other Linker Flags".
+1. Build Xcode project by Unity.
+2. Open Xcode project.
+3. Add `-lz` to [ProjectSettings] >　[TARGETS:Unity-iPhone] > [Build Settings] > [Other Linker Flags]
+
+![](https://github.com/imobile-maio/maio-Unity-Plugin/blob/wiki/004.png)

@@ -22,7 +22,7 @@
 
 1.2.2 全てにチェックが入っていることを確認し、[Import]をクリックします。
 
-play-services-basement-9.2.1.aar を更新する場合は、play-services-ads-identifier をお使いください。
+play-services-basement-9.2.1.aar を更新する場合は、play-services-ads-identifier もお使いください。
 
 1.2.3 Plugins/iOS に Maio.framework、Plugins/Android に maio.aar が含まれていることを確認してください。
 

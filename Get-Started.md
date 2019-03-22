@@ -48,10 +48,13 @@ public class Sample01 : MonoBehaviour
 {
     #if UNITY_IOS
     public const string MaioMediaId = "DemoPublisherMedia";
+    public const string MaioZoneId = "DemoPublisherZone";
     #elif UNITY_ANDROID
     public const string MaioMediaId = "DemoPublisherMediaForAndroid";
+    public const string MaioZoneId = "DemoPublisherZoneForAndroid";
     #else
     public const string MaioMediaId = "DemoPublisherMedia";
+    public const string MaioZoneId = "DemoPublisherZone";
     #endif
 
     // Use this for initialization
@@ -84,9 +87,9 @@ public class Sample01 : MonoBehaviour
     // エディタ上のこのメソッドに紐付けられたボタンがタップされた際に呼び出されます。
     public void OnShowAd()
     {
-        if (Maio.CanShow())
+        if (Maio.CanShow(MaioZoneId))
         {
-	    Maio.Show();
+	    Maio.Show(MaioZoneId);
 	}
     }
 

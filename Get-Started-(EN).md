@@ -56,7 +56,7 @@ public class Sample01 : MonoBehaviour
     void Start ()
     {
     // Register to receive events from the SDK.	
-	Maio.OnFinishedAd += OnFinishedAd;
+	Maio.OnFinishedAd += HandleOnFinishedAd;
 
 	// Set SDK to test mode. Comment out when it is time to release your app.
 	Maio.SetAdTestMode (true);
@@ -89,7 +89,7 @@ public class Sample01 : MonoBehaviour
 
     // Event called when Ad has finished.
     // Use this method to reward the user for watching the Ad.    
-    public void OnFinishedAd(string zoneId,
+    public void HandleOnFinishedAd(string zoneId,
         int playtime,
         bool skipped,
         string rewardParam)
@@ -119,105 +119,14 @@ public class Sample01 : MonoBehaviour
 By setting listeners you can capture events from Maio SDK.
 For more information on how to set them up reference 「2.1 Code Example」.
 
-* OnInitialized
+* OnInitialized ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L73-L79))
+* OnChangedCanShow ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L81-L95))
+* OnStartAd ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L97-L104))
+* OnFinishedAd ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L106-L119))
+* OnClickedAd ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L121-L128))
+* OnClosedAd ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L130-L137))
+* OnFailed ([example](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L139-L147))
 
-```csharp
-/// <summary>
-/// Called when SDK has inititialized
-/// </summary>
-public void OnInitialized()
-{
-    
-}
-```
-
-* OnChangedCanShow
-
-```csharp
-/// <summary>
-/// Called when SDK status change from Can Show video to Cannot Show Video event
-/// </summary>
-/// <param name="zoneId">Status changed zoneId</param>
-/// <param name="newValue">Current Status. `true` = Can Show Video `false` = Cannot Show Video</param>
-public void OnChangedCanShow(string zoneId, bool newValue)
-{
-    
-}
-```
-
-* OnStartAd
-
-```csharp
-/// <summary>
-/// Called when video starts.
-/// Only called once, not called on replays.
-/// </summary>
-/// <param name="zoneId">ZoneId for ad being played</param>
-public void OnStartAd(string zoneId)
-{
-    
-}
-```
-
-* OnFinishedAd
-
-```csharp
-/// <summary>
-/// Called when video finished playing.
-/// Only called once, not called on replays.
-/// </summary>
-/// <param name="zoneId">ZoneId for ad being played</param>
-/// <param name="playtime">Amount of seconds video was actually played</param>
-/// <param name="skipped">If video was skipped `true` else `false`</param>
-/// <param name="rewardParam">Reward parameter</param>
-public void OnFinishedAd(string zoneId, 
-    int playtime,
-    bool skipped,
-    string rewardParam)
-{
-    
-}
-```
-
-* OnClickedAd
-
-```csharp
-/// <summary>
-/// Called when end card is clicked going to store/website.
-/// </summary>
-/// <param name="zoneId">ZoneId for ad being clicked</param>
-public void OnClickedAd(string zoneId)
-{
-    
-}
-```
-
-* OnClosedAd
-
-```csharp
-/// <summary>
-/// Called when the ad is closed.
-/// </summary>
-/// <param name="zoneId">ZoneId for closed ad</param>
-public void OnClosedAd(string zoneId)
-{
-    
-}
-```
-
-* OnFailed
-
-```csharp
-/// <summary>
-/// Called when there is an SDK error.
-/// </summary>
-/// <param name="zoneId">ZoneId that caused error</param>
-/// <param name="reason">Reason for error</param>
-public void OnFailed(string zoneId, Maio.FailReason reason)
-{
-    
-}
-```
 
 ## Note
 

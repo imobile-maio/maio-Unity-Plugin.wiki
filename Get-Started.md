@@ -151,6 +151,6 @@ Other Linker Flagsに`-lz`を追加します。
 ### イベントハンドラの通知を受け、メインスレッド上で処理を行うには
 
 maio Untiy Plugin のイベントハンドラは、Unity のメインスレッドで実行されている保証がありません。
-UIの操作など、メインスレッドを要求する動作を行う場合、適切にハンドリングする必要があります。
+UIの操作など、メインスレッドを要求する動作を行う場合、明示的にメインスレッドにディスパッチする事をお勧めします。
 
 サンプルコードでは、[メインスレッドを要求する処理を`Queue<Action>`に積み](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L89-L94)、[`MonoBehaviour#Update`にて取り出す](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L44-L50)ことで実現しています。

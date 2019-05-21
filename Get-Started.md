@@ -62,7 +62,7 @@ public class Sample01 : MonoBehaviour
     {
         // イベントの登録を行います。
 	// これによって、Plugin からのイベント通知を取得することが可能になります。
-	Maio.OnFinishedAd += OnFinishedAd;
+	Maio.OnFinishedAd += HandleOnFinishedAd;
 
 	// 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
 	Maio.SetAdTestMode (true);
@@ -98,7 +98,7 @@ public class Sample01 : MonoBehaviour
     // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
     // ”skipped”が”false”であれば最後まで動画が再生された事を示しますので、  
     // その際にユーザに報酬を付与する事が可能になります。  
-    public void OnFinishedAd(string zoneId,
+    public void HandleOnFinishedAd(string zoneId,
         int playtime,
         bool skipped,
         string rewardParam)
@@ -128,107 +128,13 @@ public class Sample01 : MonoBehaviour
 イベントを設定することで、 Plugin からのイベント通知を取得することが可能になります。
 イベントの設定方法に関しては、「2.1 コードの実装例」をご参照ください。
 
-* 広告表示準備完了時に呼ばれるイベント
-
-```csharp
-/// <summary>
-/// 全てのゾーン（広告スポット）の広告表示準備が完了した際に呼ばれます。
-/// </summary>
-public void OnInitialized()
-{
-    // 広告表示準備完了時の処理
-}
-```
-
-* 広告配信可能状態の変更時に呼ばれるメソッド
-
-```csharp
-/// <summary>
-/// 広告の配信可能状態が変更された際に呼ばれます。
-/// </summary>
-/// <param name="zoneId">広告の配信可能状態が変更されたゾーンの識別子</param>
-/// <param name="newValue">変更後のゾーンの状態 ※YESの場合配信可能</param>
-public void OnChangedCanShow(string zoneId, bool newValue)
-{
-    // 変更時の処理
-}
-```
-
-* 動画広告再生直前に呼ばれるメソッド
-
-```csharp
-/// <summary>
-/// 動画が再生される直前に呼ばれます。  
-/// 最初の再生開始の直前にのみ呼びだされ、リプレイ再生の直前には呼ばれません。
-/// </summary>
-/// <param name="zoneId">広告が表示されるゾーンの識別子</param>
-public void OnStartAd(string zoneId)
-{
-    // 再生直前に呼ばれる処理
-}
-```
-
-* 広告再生終了時に呼ばれるメソッド
-
-```csharp
-/// <summary>
-/// 広告の再生が終了したら呼ばれます。
-/// 最初の再生終了時にのみ呼ばれ、リプレイ終了時には呼ばれません。
-/// </summary>
-/// <param name="zoneId">広告を表示したゾーンの識別子</param>
-/// <param name="playtime">動画の再生時間（秒）</param>
-/// <param name="skipped">動画がスキップされているかどうか。されていたらtrue,それ以外ではfalse</param>
-/// <param name="rewardParam">ゾーン（広告枠）の広告タイプがリワード型に設定されている場合、
-/// 						  予め管理画面にて設定してある任意の文字列パラメータが渡されます。
-/// 						  それ以外の場合はnullが渡されます。</param>
-public void OnFinishedAd(string zoneId, 
-    int playtime,
-    bool skipped,
-    string rewardParam)
-{
-    // 再生終了時に呼ばれる処理
-}
-```
-
-* 広告がクリックされた際に呼ばれるメソッド
-
-```csharp
-/// <summary>
-/// 広告がクリックされ、AppStoreや外部リンクへ遷移した際に呼ばれます。
-/// </summary>
-/// <param name="zoneId">広告がクリックされたゾーンの識別子</param>
-public void OnClickedAd(string zoneId)
-{
-    // 広告がクリックされた際に呼び出される処理
-}
-```
-
-* 広告が閉じられた際に呼ばれるメソッド
-
-```csharp
-/// <summary>
-/// 広告が閉じられた際に呼び出されます。
-/// </summary>
-/// <param name="zoneId">広告が閉じられたゾーンの識別子</param>
-public void OnClosedAd(string zoneId)
-{
-    // 広告が閉じた際に呼び出される処理
-}
-```
-
-* エラー時に呼ばれるメソッド
-
-```csharp
-/// <summary>
-/// エラーが発生した際に呼び出されます。
-/// </summary>
-/// <param name="zoneId">エラーに関連するゾーンの識別子</param>
-/// <param name="reason">エラーの理由を示す列挙値</param>
-public void OnFailed(string zoneId, Maio.FailReason reason)
-{
-    // 広告の取得時にエラーが発生した際に呼び出される処理
-}
-```
+* 広告表示準備完了時に呼ばれるイベント ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L73-L79))
+* 広告配信可能状態の変更時に呼ばれるメソッド ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L81-L95))
+* 動画広告再生直前に呼ばれるメソッド ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L97-L104))
+* 広告再生終了時に呼ばれるメソッド ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L106-L119))
+* 広告がクリックされた際に呼ばれるメソッド ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L121-L128))
+* 広告が閉じられた際に呼ばれるメソッド ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L130-L137))
+* エラー時に呼ばれるメソッド ([サンプルコード](https://github.com/imobile-maio/maio-Unity-Plugin/blob/7605d4aadd6873bf9b945a205f189501e3537e61/MaioPluginSample/Assets/MaioInitializer.cs#L139-L147))
 
 ## 補足
 
